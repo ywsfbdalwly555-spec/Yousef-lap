@@ -1,0 +1,319 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مختبر يوسف العلمي</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Tahoma,Arial;
+ background:radial-gradient(ellipse at top,#173c49,#090d20 70%);
+ color:white;min-height:100vh;text-align:center;
+ display:flex;flex-direction:column
+}
+header{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:18px;
+ background:#071321cc;border-bottom:1px solid #39ffcc44
+}
+.logo{color:#52ffcf;font-weight:bold;letter-spacing:1px}
+button{
+ background:#153445;color:white;
+ border:1px solid #42efca66;
+ padding:13px 20px;border-radius:14px;
+ cursor:pointer;font-size:15px;margin:5px;
+ transition:.25s;font-family:inherit
+}
+button:hover{transform:translateY(-4px);background:#226472}
+.primary{
+ background:linear-gradient(120deg,#36ffc0,#22b9df);
+ color:#062b30;font-weight:bold;
+ box-shadow:0 0 25px #36ffc044
+}
+.page{display:none;padding:20px;flex:1}
+.active{display:block}
+h1{font-size:clamp(34px,8vw,68px);color:#5affce;
+ text-shadow:0 0 35px #27ffb888;margin:20px 0}
+p{color:#b0ccdb;line-height:1.8}
+.hero{font-size:100px;animation:float 3s infinite ease-in-out}
+@keyframes float{50%{transform:translateY(-15px)}}
+.panel{
+ max-width:780px;margin:20px auto;
+ padding:20px;border:1px solid #7affdf33;
+ background:#102437bb;border-radius:24px;
+ box-shadow:0 15px 50px #0004
+}
+.rack{
+ display:flex;justify-content:center;
+ gap:clamp(10px,5vw,45px);padding:25px 5px;
+ border-bottom:12px solid #456173
+}
+.sample{cursor:pointer;transition:.3s}
+.sample:hover{transform:translateY(-15px)}
+.sample small{display:block;margin-top:10px}
+.tube{
+ width:38px;height:120px;margin:auto;
+ border:3px solid #bdeeffaa;
+ border-radius:5px 5px 25px 25px;
+ position:relative;background:#ffffff10;
+ box-shadow:inset 5px 0 7px #ffffff22;
+ overflow:hidden
+}
+.liquid{
+ position:absolute;bottom:0;width:100%;height:70%;
+ background:var(--c);
+ box-shadow:0 0 25px var(--c);
+ border-radius:40% 40% 0 0 / 5px 5px 0 0
+}
+.stage{
+ height:285px;display:flex;
+ align-items:flex-end;justify-content:center;
+ position:relative;margin:15px auto;
+ border-bottom:8px solid #607a89;
+ background:radial-gradient(ellipse at bottom,#23f8cc17,transparent 70%)
+}
+.beaker{
+ width:140px;height:160px;position:relative;
+ border:4px solid #c3edff99;border-top:0;
+ background:#ffffff0b;
+ border-radius:0 0 25px 25px;
+ box-shadow:inset 10px 0 15px #ffffff15
+}
+.beaker:before{
+ content:"";position:absolute;top:-5px;
+ left:-10px;width:calc(100% + 20px);
+ height:7px;background:#b1e6f7;border-radius:8px;z-index:3
+}
+#mix{
+ position:absolute;bottom:0;width:100%;
+ height:0;transition:all .7s;
+ border-radius:0 0 20px 20px
+}
+#foam{
+ position:absolute;inset:0;pointer-events:none
+}
+.bubble{
+ position:absolute;border-radius:50%;
+ background:radial-gradient(circle at 28% 25%,white,#ffffff88 25%,var(--b));
+ border:1px solid #ffffff99;
+ box-shadow:0 0 10px var(--b);
+ animation:grow .5s ease-out both,wiggle 2s infinite alternate
+}
+@keyframes grow{from{scale:0}to{scale:1}}
+@keyframes wiggle{to{transform:translateY(-5px)}}
+#status{min-height:45px;color:#65ffd5;font-weight:bold}
+nav{display:flex;justify-content:center;flex-wrap:wrap;padding:8px}
+nav button{font-size:13px;padding:10px}
+#scope{
+ max-width:330px;width:90%;aspect-ratio:1;
+ margin:25px auto;border:12px solid #547483;
+ border-radius:50%;overflow:hidden;position:relative;
+ background:radial-gradient(#164f50,#03161c);
+ box-shadow:0 0 40px #24fcca44
+}
+.cell{
+ position:absolute;width:28px;height:28px;
+ border:2px solid #7affcb;border-radius:50%;
+ background:#28e9a844;box-shadow:0 0 12px #49fed5;
+ animation:drift 4s infinite alternate ease-in-out
+}
+.cell:after{
+ content:"";position:absolute;width:9px;height:9px;
+ background:#acffda;border-radius:50%;top:7px;left:8px
+}
+@keyframes drift{to{transform:translate(15px,-18px) scale(1.15)}}
+.record{background:#ffffff09;padding:15px;margin:10px;border-radius:12px}
+footer{
+ padding:16px;font-size:14px;color:#8bb4c7;
+ background:#071321aa;border-top:1px solid #39ffcc33
+}
+footer span{color:#52ffcf;font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+<span class="logo">🧬 مختبر يوسف العلمي</span>
+<span id="score">⭐ 0 نقطة</span>
+</header>
+
+<nav id="nav" style="display:none">
+<button onclick="show('lab')">🧪 المختبر</button>
+<button onclick="show('micro')">🔬 المجهر</button>
+<button onclick="show('book')">📖 الاكتشافات</button>
+<button onclick="show('home')">🏠 الرئيسية</button>
+</nav>
+
+<section id="home" class="page active">
+<div style="height:6vh"></div>
+<div class="hero">⚗️</div>
+<h1>مختبر يوسف العلمي</h1>
+<h2>مختبر العجائب</h2>
+<p>اخلط، اكتشف، وشاهد عالم التفاعلات الخيالية!</p>
+<button class="primary" onclick="show('lab')">
+دخول المختبر 🧪
+</button>
+</section>
+
+<section id="lab" class="page">
+<div class="panel">
+<h2>🧪 طاولة التجارب</h2>
+<p>اختر أنبوبين مختلفين لبدء التجربة</p>
+<div class="rack" id="rack"></div>
+<div class="stage">
+<div class="beaker">
+<div id="mix"></div>
+<div id="foam"></div>
+</div>
+</div>
+<div id="status">اختر المتفاعل الأول</div>
+<button class="primary" onclick="react()">⚗️ ابدأ التفاعل</button>
+<button onclick="resetLab()">💧 تنظيف</button>
+</div>
+</section>
+
+<section id="micro" class="page">
+<div class="panel">
+<h2>🔬 المجهر الإلكتروني</h2>
+<p>راقب انقسام الكائنات الخيالية</p>
+<div id="scope"></div>
+<p id="count"></p>
+<button class="primary" onclick="divide()">🧬 تكاثر</button>
+<button onclick="cells=1;drawCells()">إعادة</button>
+</div>
+</section>
+
+<section id="book" class="page">
+<div class="panel">
+<h2>📖 دفتر الاكتشافات</h2>
+<p id="progress"></p>
+<div id="records"></div>
+</div>
+</section>
+
+<footer>
+جميع الحقوق محفوظة &copy; <span>يوسف عبدالولي</span>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const colors=['#ff427d','#33eaff','#b55aff','#48ff83','#ffcc39'];
+const names=['روبي','أكوا','نيبولا','فلورا','سولار'];
+const reactions={
+ '01':['رغوة الفراولة','#ff84bd',65],
+ '02':['السحابة البنفسجية','#cb67ff',85],
+ '03':['البركان الوردي','#ff5079',110],
+ '04':['الشمس المشتعلة','#ff9635',90],
+ '12':['رغوة المجرة','#738bff',100],
+ '13':['الشلال الزمردي','#30ffbd',75],
+ '14':['العاصفة الفيروزية','#5effec',95],
+ '23':['الطاقة الغامضة','#bcff76',105],
+ '24':['النجوم الذهبية','#ffd45a',115],
+ '34':['الرغوة العملاقة','#baff42',140]
+};
+let selected=[],busy=false,timer,cells=1;
+let found=[];
+try{found=JSON.parse(localStorage.getItem('biolab-found')||'[]')}
+catch(e){}
+function show(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ $(id).classList.add('active');
+ $('nav').style.display=id==='home'?'none':'flex';
+ if(id==='book')update();
+ if(id==='micro')drawCells();
+}
+colors.forEach((color,i)=>{
+ let el=document.createElement('div');
+ el.className='sample';
+ el.innerHTML=`<div class="tube"><div class="liquid"
+ style="--c:${color}"></div></div><small>${names[i]}</small>`;
+ el.onclick=()=>choose(i);
+ $('rack').appendChild(el);
+});
+function choose(i){
+ if(busy||selected.length>=2||selected.includes(i))return;
+ selected.push(i);
+ $('mix').style.background=colors[i];
+ $('mix').style.height=selected.length*26+'%';
+ $('mix').style.boxShadow='0 0 25px '+colors[i];
+ $('status').textContent=selected.length===1?
+ 'تمت إضافة '+names[i]+'، اختر أنبوباً آخر':
+ selected.map(n=>names[n]).join(' + ')+' جاهز للتفاعل!';
+}
+function react(){
+ if(busy)return;
+ if(selected.length!==2){
+ $('status').textContent='اختر أنبوبين مختلفين أولاً';
+ return;
+ }
+ busy=true;
+ let key=[...selected].sort().join('');
+ let [name,color,total]=reactions[key];
+ $('mix').style.background=color;
+ $('mix').style.boxShadow='0 0 35px '+color;
+ $('mix').style.height='65%';
+ $('status').textContent='🫧 التفاعل يبدأ...';
+ let n=0;
+ timer=setInterval(()=>{
+ let b=document.createElement('div');
+ b.className='bubble';
+ let size=12+Math.random()*24;
+ let height=83+(n/total)*(70+total*.65);
+ let spread=height>155?180:105;
+ b.style.cssText=`width:${size}px;height:${size}px;
+ left:${66+(Math.random()-.5)*spread-size/2}px;
+ bottom:${height+Math.random()*12}px;--b:${color}`;
+ $('foam').appendChild(b);
+ n++;
+ if(n>=total){
+ clearInterval(timer);
+ let fresh=!found.includes(key);
+ if(fresh){
+ found.push(key);
+ try{localStorage.setItem('biolab-found',JSON.stringify(found))}
+ catch(e){}
+ }
+ $('status').textContent='✨ '+name+(fresh?' | +100 نقطة':'');
+ update();
+ }
+ },25);
+}
+function resetLab(){
+ clearInterval(timer);
+ busy=false;selected=[];
+ $('foam').innerHTML='';
+ $('mix').style.height='0';
+ $('mix').style.boxShadow='none';
+ $('status').textContent='اختر المتفاعل الأول';
+}
+function update(){
+ $('score').textContent='⭐ '+found.length*100+' نقطة';
+ $('progress').textContent='اكتشفت '+found.length+' من 10 تفاعلات';
+ $('records').innerHTML=Object.entries(reactions).map(([key,r])=>
+ `<div class="record">${found.includes(key)?
+ '✅ '+r[0]+' | '+names[key[0]]+' + '+names[key[1]]:
+ '🔒 تفاعل غير مكتشف'}</div>`).join('');
+}
+function drawCells(){
+ $('scope').innerHTML='';
+ for(let i=0;i<cells;i++){
+ let c=document.createElement('div');
+ c.className='cell';
+ let angle=Math.random()*Math.PI*2;
+ let radius=Math.sqrt(Math.random())*36;
+ c.style.left=43+Math.cos(angle)*radius+'%';
+ c.style.top=46+Math.sin(angle)*radius+'%';
+ c.style.animationDelay=-Math.random()*4+'s';
+ $('scope').appendChild(c);
+ }
+ $('count').textContent='عدد الكائنات: '+cells;
+}
+function divide(){
+ cells=Math.min(cells*2,64);
+ drawCells();
+}
+update();
+</script>
+</body>
+</html>
